@@ -1,426 +1,572 @@
 <!DOCTYPE html>
 <html lang="fr">
-<script>
-
-//ce script permet d'inviter que les utilisateurs fassent clique droit sur ton site web @EMILE-AG
-
-
-// AMIBA ANTI-SAVE V3 - VALID SYNTAX
-(function(){
-  document.addEventListener('keydown', function(e){
-    var k = e.key.toLowerCase();
-    if((e.ctrlKey || e.metaKey) && (k==='s' || k==='p' || k==='u')){
-      e.preventDefault(); e.stopPropagation(); return false;
-    }
-    if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (k==='i' || k==='j' || k==='c'))){
-      e.preventDefault(); return false;
-    }
-  }, {capture:true});
-
-  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
-
-  if(location.protocol === 'file:'){
-    document.open();
-    document.write('<html><body style="background:#0A0A0A;color:#444;display:grid;place-items:center;height:100vh;font-family:monospace">Protected - file blocked</body></html>');
-    document.close();
-    throw 0;
-  }
-
-  var _dev=false;
-  setInterval(function(){
-    var w = window.outerWidth - window.innerWidth;
-    var h = window.outerHeight - window.innerHeight;
-    if(w>200 || h>200){
-      if(!_dev){
-        _dev=true;
-        try{localStorage.removeItem('amiba_auth_v24'); sessionStorage.clear();}catch(e){}
-        document.body.style.display='none';
-        setTimeout(function(){
-          document.body.innerHTML='<div style="background:#0A0A0A;color:#E10600;display:grid;place-items:center;height:100vh;font-family:monospace"><h2>Protection active</h2></div>';
-          document.body.style.display='grid';
-          setTimeout(function(){location.reload();},1500);
-        },300);
-      }
-    } else { _dev=false; }
-  },1000);
-})();
-</script>
-
-<script>
-// PASSWORDS HASHES - 2 ONLY
-(function(){
-  var _0xH=["ac82b8a48affc3673a7924f614e32cf50ad013d9ee0e3e7bb0657634220c3ff6","cc1c03fd36bf0ea834cc5c23ab5f001fa3c551ac7f93d17cb8343fab55344416"];
-  function _0xS(s){
-    var r='',w=[],b=s.length*8,h=[],k=[],p=0,q={};
-    for(var c=2;p<64;c++){
-      if(!q[c]){
-        for(var i=0;i<313;i+=c){q[i+c]=true;}
-        h[p]=(Math.pow(c,0.5)*Math.pow(2,32))|0;
-        k[p]=(Math.pow(c,1/3)*Math.pow(2,32))|0;
-        p++;
-      }
-    }
-    s+='\x80';
-    while(s.length%64-56){s+='\x00';}
-    for(var i=0;i<s.length;i++){
-      var j=s.charCodeAt(i);
-      if(j>>8)return;
-      w[i>>2]|=j<<((3-i)%4)*8;
-    }
-    w[w.length]=((b/Math.pow(2,32))|0);
-    w[w.length]=b;
-    for(var j=0;j<w.length;){
-      var W=w.slice(j,j+=16),o=h.slice(0);
-      h=h.slice(0,8);
-      for(var i=0;i<64;i++){
-        var a=o[0],e=o[4];
-        var t1=o[7]+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&o[5])^((~e)&o[6]))+k[i]+(W[i]=i<16?W[i]:W[i-16]+((W[i-15]>>>7|W[i-15]<<25)^(W[i-15]>>>18|W[i-15]<<14)^(W[i-15]>>>3))+W[i-7]+((W[i-2]>>>17|W[i-2]<<15)^(W[i-2]>>>19|W[i-2]<<13)^(W[i-2]>>>10))|0);
-        var t2=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&o[1])^(a&o[2])^(o[1]&o[2]));
-        o=[t1+t2|0].concat(o);
-        o[4]=o[4]+t1|0;
-      }
-      for(var i=0;i<8;i++){h[i]=h[i]+o[i]|0;}
-    }
-    for(var i=0;i<8;i++){
-      for(var j=3;j>=0;j--){
-        var b2=h[i]>>>(j*8)&255;
-        r+=(b2<16?'0':'')+b2.toString(16);
-      }
-    }
-    return r;
-  }
-  window.ty=function(s){
-    try{
-      var v=(s||'').trim();
-      if(!v)return false;
-      return _0xH.indexOf(_0xS(v))!==-1;
-    }catch(e){return false;}
-  };
-  try{window.AMIBA_AUTH={verify:function(){return false;}};}catch(e){}
-})();
-</script>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMILE AG LIVE FOOT TV | World Cup Experience</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #D4AF37;
-            --gold-glow: rgba(212, 175, 55, 0.4);
-            --primary: #00E0B8;
-            --bg: #030508;
-            --card-bg: rgba(18, 26, 36, 0.7);
-            --border: rgba(212, 175, 55, 0.15);
-            --radius: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMILE AG LIVE FOOT TV | AI Experience</title>
+<meta name="description" content="EMILE AG LIVE FOOT TV — Regardez vos matchs en direct dans une expérience IA immersive.">
+<meta name="author" content="EMILE AG">
+<link rel="icon" type="image/png" href="image.png">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        html {
-            scroll-behavior: smooth;
-        }
+<style>
+/* ============================================================
+   VARIABLES — AI TECH EDITION
+   ============================================================ */
+:root{
+  --cyan:#00E0B8;
+  --cyan-glow:rgba(0,224,184,.55);
+  --gold:#D4AF37;
+  --gold-glow:rgba(212,175,55,.45);
+  --violet:#8B5CF6;
+  --violet-glow:rgba(139,92,246,.5);
+  --red:#ff2a2a;
+  --red-glow:rgba(255,42,42,.55);
+  --bg:#030508;
+  --bg-2:#050a10;
+  --panel:rgba(10,18,26,.72);
+  --line:rgba(0,224,184,.25);
+  --line-soft:rgba(255,255,255,.08);
+  --text:#e8f4f2;
+  --text-dim:#8fa3a0;
+  --mono:'Share Tech Mono',monospace;
+  --display:'Orbitron',sans-serif;
+  --body:'Inter',sans-serif;
+  --radius:18px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
 
-        body {
-            font-family: 'Manrope', sans-serif;
-            background: var(--bg);
-            color: #fff;
-            text-align: center;
-            min-height: 100vh;
-            position: relative;
-            isolation: isolate;
-        }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
-        /* Background stade + grain */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: 
-                radial-gradient(60% 50% at 15% 20%, rgba(0, 224, 184, 0.12), transparent 60%),
-                radial-gradient(50% 40% at 85% 85%, rgba(212, 175, 55, 0.08), transparent 60%),
-                var(--bg);
-            z-index: -2;
-        }
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+  isolation:isolate;
+  -webkit-font-smoothing:antialiased;
+}
 
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-            z-index: -1;
-            pointer-events: none;
-        }
+/* ============================================================
+   FOND — grille neurale + halos
+   ============================================================ */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(60% 50% at 15% 20%, rgba(0,224,184,.14), transparent 60%),
+    radial-gradient(50% 40% at 85% 85%, rgba(139,92,246,.10), transparent 60%),
+    radial-gradient(40% 30% at 50% 50%, rgba(212,175,55,.06), transparent 70%),
+    var(--bg);
+}
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,224,184,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,224,184,.045) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at center, black 35%, transparent 85%);
+}
 
-        header {
-            padding: 5rem 1.25rem 3rem;
-            position: relative;
-        }
+/* ============================================================
+   CANVAS PARTICULES (réseau neuronal)
+   ============================================================ */
+#neural-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.85;
+}
 
-        .header-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.4rem 1.1rem;
-            border: 1px solid var(--gold);
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            color: var(--gold);
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            animation: fadeIn 0.8s ease;
-        }
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{
+  position:relative;
+  z-index:2;
+  padding:5rem 1.25rem 3rem;
+  text-align:center;
+}
 
-        h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2.5rem, 7vw, 5.5rem);
-            margin: 0;
-            background: linear-gradient(135deg, #fff 20%, var(--gold) 50%, #fff 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 4px;
-            line-height: 0.95;
-            animation: fadeIn 0.8s ease 0.1s backwards, glow 4s ease-in-out infinite alternate;
-        }
+.header-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:.45rem 1.2rem;
+  border:1px solid var(--cyan);
+  border-radius:999px;
+  background:rgba(0,224,184,.06);
+  font-family:var(--mono);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:3px;
+  color:var(--cyan);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  box-shadow:0 0 18px rgba(0,224,184,.25);
+  animation:fadeIn .8s ease;
+}
+.header-badge::before{
+  content:'';
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+  animation:pulseDot 1.4s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(1.3)}
+}
 
-        @keyframes glow {
-            from { filter: drop-shadow(0 0 15px var(--gold-glow)); }
-            to { filter: drop-shadow(0 0 30px var(--gold-glow)); }
-        }
+h1{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(2.4rem,7vw,5.2rem);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  line-height:1;
+  background:linear-gradient(135deg,#fff 0%, var(--cyan) 35%, var(--gold) 65%, #fff 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:fadeIn .8s ease .1s backwards, glow 4s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{filter:drop-shadow(0 0 14px var(--cyan-glow))}
+  to{filter:drop-shadow(0 0 34px var(--gold-glow))}
+}
 
-        header p {
-            margin-top: 1rem;
-            font-weight: 300;
-            opacity: 0.8;
-            font-size: clamp(1rem, 2vw, 1.15rem);
-            max-width: 600px;
-            margin-inline: auto;
-            animation: fadeIn 0.8s ease 0.2s backwards;
-        }
+header p{
+  margin-top:1.2rem;
+  font-family:var(--mono);
+  font-size:clamp(.9rem,1.8vw,1.05rem);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--text-dim);
+  max-width:640px;
+  margin-inline:auto;
+  animation:fadeIn .8s ease .2s backwards;
+}
+header p::before{content:'> ';color:var(--cyan)}
 
-        .container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-            gap: 2rem;
-            padding: 2.5rem 1.25rem 4rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+/* ============================================================
+   GRILLE DE CHAÎNES
+   ============================================================ */
+.container{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:2rem;
+  padding:2.5rem 1.25rem 4rem;
+  max-width:1400px;
+  margin:0 auto;
+}
 
-        .channel-link {
-            position: relative;
-            text-decoration: none;
-            color: inherit;
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 2rem 1.5rem;
-            border: 1px solid var(--border);
-            backdrop-filter: blur(16px) saturate(120%);
-            -webkit-backdrop-filter: blur(16px) saturate(120%);
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow: hidden;
-            will-change: transform;
-            animation: fadeInUp 0.6s ease backwards;
-        }
+.channel-link{
+  position:relative;
+  text-decoration:none;
+  color:inherit;
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:2.2rem 1.5rem;
+  border:1px solid var(--line-soft);
+  backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  transition:all .4s var(--ease);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow:hidden;
+  will-change:transform;
+  animation:fadeInUp .6s ease backwards;
+}
 
-        .channel-link:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 4px;
-        }
+/* Bordure holographique animée */
+.channel-link::before{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(135deg,var(--cyan),var(--gold),var(--violet),var(--cyan));
+  background-size:300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0;
+  transition:opacity .4s ease;
+  animation:borderShift 4s linear infinite;
+}
+@keyframes borderShift{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+.channel-link:hover::before{opacity:1}
 
-        /* Border gradient animé au hover */
-        .channel-link::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: inherit;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--gold), var(--primary), var(--gold));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
+/* Ligne de scan au survol */
+.channel-link::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  box-shadow:0 0 16px var(--cyan);
+  opacity:0;
+  transition:opacity .3s;
+}
+.channel-link:hover::after{
+  opacity:.9;
+  animation:scanCard 2s linear infinite;
+}
+@keyframes scanCard{
+  0%{top:0}
+  100%{top:100%}
+}
 
-        .channel-link:hover::before {
-            opacity: 1;
-        }
+.channel-link:hover{
+  transform:translateY(-12px);
+  background:rgba(10,18,26,.9);
+  box-shadow:
+    0 24px 48px rgba(0,0,0,.6),
+    0 0 40px var(--cyan-glow),
+    inset 0 0 30px rgba(0,224,184,.06);
+}
+.channel-link:active{transform:translateY(-6px) scale(.98)}
+.channel-link:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
+}
 
-        .channel-link:hover {
-            transform: translateY(-12px);
-            background: rgba(18, 26, 36, 0.85);
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 40px var(--gold-glow);
-        }
+/* Image (logo club) */
+.channel-link img{
+  width:104px;
+  height:104px;
+  object-fit:contain;
+  margin-bottom:1.5rem;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(0,224,184,.25));
+  transition:transform .45s var(--ease),filter .45s;
+}
+.channel-link:hover img{
+  transform:scale(1.1) rotate(-2deg);
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 22px var(--cyan-glow));
+}
 
-        .channel-link:active {
-            transform: translateY(-6px) scale(0.98);
-        }
+/* Nom du match */
+.channel-link span{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:1.2rem;
+  text-align:center;
+  line-height:1.15;
+  transition:color .3s,text-shadow .3s;
+}
+.channel-link:hover span{
+  color:var(--cyan);
+  text-shadow:0 0 14px var(--cyan-glow);
+}
 
-        .channel-link img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            margin-bottom: 1.5rem;
-            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+/* Badge LIVE */
+.live-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.45rem 1.1rem;
+  border-radius:8px;
+  background:var(--red);
+  color:#fff;
+  font-family:var(--mono);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  box-shadow:0 4px 16px var(--red-glow);
+  transition:box-shadow .3s,transform .3s;
+}
+.channel-link:hover .live-badge{
+  box-shadow:0 6px 24px rgba(255,42,42,.7);
+  transform:scale(1.05);
+}
+.live-badge::before{
+  content:'';
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#fff;
+  animation:pulse 1.5s cubic-bezier(.4,0,.6,1) infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+  50%{opacity:1;box-shadow:0 0 0 6px rgba(255,255,255,0)}
+}
 
-        .channel-link:hover img {
-            transform: scale(1.1) rotate(-2deg);
-        }
+/* Délais cascade */
+.channel-link:nth-child(1){animation-delay:.1s}
+.channel-link:nth-child(2){animation-delay:.2s}
+.channel-link:nth-child(3){animation-delay:.3s}
+.channel-link:nth-child(4){animation-delay:.4s}
 
-        .channel-link span {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.75rem;
-            letter-spacing: 1.5px;
-            margin-bottom: 1rem;
-            line-height: 1;
-        }
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  position:relative;
+  z-index:2;
+  margin-top:2rem;
+  padding:2rem 1.25rem;
+  border-top:1px solid rgba(0,224,184,.10);
+  text-align:center;
+}
+footer p{
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--text-dim);
+}
+footer p::before{content:'> ';color:var(--cyan)}
 
-        .live-badge {
-            position: relative;
-            background: #ff1f1f;
-            padding: 0.45rem 1rem;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 4px 16px rgba(255, 31, 31, 0.4);
-        }
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
-        .live-badge::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: #fff;
-            border-radius: 50%;
-            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:640px){
+  header{padding:3rem 1rem 2rem}
+  .container{gap:1.25rem;padding:1.5rem 1rem 3rem}
+  .channel-link{padding:1.75rem 1.25rem}
+  .channel-link img{width:82px;height:82px}
+  .channel-link span{font-size:1rem}
+}
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
-            50% { opacity: 1; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
-        }
-
-        footer {
-            margin-top: 2rem;
-            padding: 2rem 1.25rem;
-            border-top: 1px solid rgba(212, 175, 55, 0.08);
-            opacity: 0.5;
-            font-size: 0.85rem;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Délai cascade */
-        .channel-link:nth-child(1) { animation-delay: 0.1s; }
-        .channel-link:nth-child(2) { animation-delay: 0.2s; }
-        .channel-link:nth-child(3) { animation-delay: 0.3s; }
-        .channel-link:nth-child(4) { animation-delay: 0.4s; }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            header { padding: 3rem 1rem 2rem; }
-            .container { gap: 1.25rem; padding: 1.5rem 1rem 3rem; }
-            .channel-link { padding: 1.75rem 1.25rem; }
-            .channel-link img { width: 80px; height: 80px; }
-        }
-
-        /* Réduction des animations si l'utilisateur préfère */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-badge">World Cup Edition</div>
-        <h1>⚽ EMILE AG LIVE FOOT TV</h1>
-        <p>Sélectionnez votre match et vivez l’expérience en direct</p>
-    </header>
 
-    <main class="container" id="channel-list"></main>
+<!-- Canvas réseau neuronal -->
+<canvas id="neural-canvas"></canvas>
 
-    <footer>
-        <p id="copyright"></p>
-    </footer>
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="header-badge">AI Powered · World Cup Edition</div>
+  <h1>⚽ EMILE AG LIVE FOOT TV</h1>
+  <p>Sélectionnez votre match et vivez l'expérience en direct</p>
+</header>
 
-    <script>
-        const matches = [
-            {
-                nom: "Real Madrid Live",
-                lien: "https://www.koora-tv.com/",
-                img: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
-            },
-            {
-                nom: "PSG Live",
-                lien: "https://www.elitegoltv.org/home.php",
-                img: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg"
-            },
-            {
-                nom: "FC Barcelona Live",
-                lien: "https://m.livetv.sx/frx/",
-                img: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"
-            },
-            {
-                nom: "Chelsea Live",
-                lien: "https://letzcricket.com/",
-                img: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg"
-            }
-        ];
+<!-- ============================================================
+     GRILLE DES MATCHS (injectée par JS)
+     ============================================================ -->
+<main class="container" id="channel-list"></main>
 
-        const container = document.getElementById('channel-list');
-        const fragment = document.createDocumentFragment();
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <p id="copyright"></p>
+</footer>
 
-        matches.forEach(match => {
-            const a = document.createElement('a');
-            a.href = match.lien;
-            // Plus de target="_blank" → ouvre dans le même onglet
-            a.className = "channel-link";
-            a.setAttribute('aria-label', `Regarder ${match.nom} en direct`);
-            
-            a.innerHTML = `
-                <img src="${match.img}" alt="" loading="lazy" decoding="async">
-                <span>${match.nom}</span>
-                <div class="live-badge">EN DIRECT</div>
-            `;
-            
-            fragment.appendChild(a);
-        });
+<!-- ============================================================
+     SCRIPT — données + rendu + canvas neural
+     ============================================================ -->
+<script>
+(function(){
+  'use strict';
 
-        container.appendChild(fragment);
+  /* ---- Données des matchs ---- */
+  const matches = [
+    {
+      nom: "Real Madrid Live",
+      lien: "https://www.koora-tv.com/",
+      img: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+    },
+    {
+      nom: "PSG Live",
+      lien: "https://www.elitegoltv.org/home.php",
+      img: "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg"
+    },
+    {
+      nom: "FC Barcelona Live",
+      lien: "https://m.livetv.sx/frx/",
+      img: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"
+    },
+    {
+      nom: "Chelsea Live",
+      lien: "https://letzcricket.com/",
+      img: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg"
+    }
+  ];
 
-        document.getElementById("copyright").textContent = 
-            `© ${new Date().getFullYear()} EMILE AG LIVE FOOT TV | All Rights Reserved`;
-    </script>
+  /* ---- Rendu des cartes ---- */
+  const container = document.getElementById('channel-list');
+  const fragment = document.createDocumentFragment();
+
+  matches.forEach(match => {
+    const a = document.createElement('a');
+    a.href = match.lien;
+    a.className = "channel-link";
+    a.setAttribute('aria-label', `Regarder ${match.nom} en direct`);
+    a.innerHTML = `
+      <img src="${match.img}" alt="" loading="lazy" decoding="async">
+      <span>${match.nom}</span>
+      <div class="live-badge">EN DIRECT</div>
+    `;
+    fragment.appendChild(a);
+  });
+  container.appendChild(fragment);
+
+  /* ---- Copyright ---- */
+  document.getElementById('copyright').textContent =
+    `© ${new Date().getFullYear()} EMILE AG LIVE FOOT TV | All Rights Reserved`;
+
+  /* ============================================================
+     CANVAS — réseau neuronal animé
+     ============================================================ */
+  const canvas = document.getElementById('neural-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let W, H, dpr;
+  const COLORS = ['#00E0B8', '#D4AF37', '#8B5CF6'];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const NODE_COUNT = Math.min(70, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+  const nodes = [];
+
+  function initNodes(){
+    nodes.length = 0;
+    for(let i = 0; i < NODE_COUNT; i++){
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - .5) * .45,
+        vy: (Math.random() - .5) * .45,
+        r: Math.random() * 1.6 + .8,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+  }
+
+  const LINK_DIST = 150;
+
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+
+    // Liens
+    for(let i = 0; i < nodes.length; i++){
+      for(let j = i + 1; j < nodes.length; j++){
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d = Math.hypot(dx, dy);
+        if(d < LINK_DIST){
+          const alpha = (1 - d / LINK_DIST) * 0.35;
+          ctx.strokeStyle = `rgba(0,224,184,${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Nœuds
+    for(const n of nodes){
+      n.x += n.vx;
+      n.y += n.vy;
+      if(n.x < 0 || n.x > W) n.vx *= -1;
+      if(n.y < 0 || n.y > H) n.vy *= -1;
+
+      // halo
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 4, 0, Math.PI * 2);
+      ctx.fillStyle = n.c.replace(')', ',0.12)').replace('#', 'rgba(');
+      // fallback simple halo : cercle translucide
+      ctx.fillStyle = 'rgba(0,224,184,0.08)';
+      ctx.fill();
+
+      // point
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.c;
+      ctx.shadowColor = n.c;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  initNodes();
+  tick();
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      initNodes();
+    }, 200);
+  });
+
+  // Pause si l'onglet est masqué (économie CPU)
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden) {
+      // rien : requestAnimationFrame s'arrête tout seul
+    }
+  });
+
+})();
+</script>
+
 </body>
 </html>
